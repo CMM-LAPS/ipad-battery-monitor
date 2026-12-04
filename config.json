@@ -28,6 +28,7 @@
     { "prefix": "G", "label": "G車", "kind": "student"  },
     { "prefix": "H", "label": "H車", "kind": "student"  },
     { "prefix": "J", "label": "J車", "kind": "student"  },
+    { "prefix": "Y", "label": "Y室", "kind": "student"  },
     { "prefix": "T", "label": "老師機", "kind": "teacher" }
   ],
   "otherLabel": "其他"
