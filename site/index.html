@@ -18,7 +18,7 @@
 <meta property="og:title" content="iPad 電量監控站｜龍安國小資訊組">
 <meta property="og:description" content="每 30 分鐘自動從 Jamf 巡查全校 iPad 電量，找出半夜沒充飽、連續低電量，可能沒插好或壞掉的充電線。">
 <meta property="og:url" content="https://cmm-laps.github.io/ipad-battery-monitor/">
-<meta property="og:image" content="https://cmm-laps.github.io/ipad-battery-monitor/og.png?v=1.4.5">
+<meta property="og:image" content="https://cmm-laps.github.io/ipad-battery-monitor/og.png?v=2.1.0">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,11 +26,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="iPad 電量監控站｜龍安國小資訊組">
 <meta name="twitter:description" content="每 30 分鐘自動從 Jamf 巡查全校 iPad 電量，找出可能沒插好或壞掉的充電線。">
-<meta name="twitter:image" content="https://cmm-laps.github.io/ipad-battery-monitor/og.png?v=1.4.5">
+<meta name="twitter:image" content="https://cmm-laps.github.io/ipad-battery-monitor/og.png?v=2.1.0">
 <link rel="stylesheet" href="style.css?v=1.4.5">
 <style>
   :root {
-    --bg: #f3f5f8;
+    --bg: #f2f4f8;
     --card: #ffffff;
     --text: #1c2430;
     --muted: #64748b;
@@ -62,65 +62,67 @@
     --shadow: 0 2px 12px rgba(0, 0, 0, .35);
   }
   body { background: var(--bg); color: var(--text); transition: background .2s, color .2s; margin: 0; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 12px 16px 24px; }
 
-  /* 頁首卡片與深淺色按鈕 */
-  .hero-header {
-    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-    padding: 20px 24px; margin: 16px auto 18px; box-shadow: var(--shadow);
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative;
+  /* 頂部操作列與頁首 */
+  .top-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin: 4px 0 14px;
   }
-  .hero-brand { display: flex; align-items: center; gap: 16px; cursor: pointer; text-decoration: none; color: inherit; }
-  .hero-brand img { width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0; }
-  .hero-brand h1 { margin: 0; font-size: 1.45rem; letter-spacing: -.01em; color: var(--text); }
-  .hero-brand .sub { margin: 4px 0 0; font-size: .92rem; color: var(--muted); }
-  .hero-brand .meta { margin: 4px 0 0; font-size: .8rem; color: var(--muted); }
-  .hero-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .top-nav-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .pill-btn {
+    background: var(--card); color: #2563eb; border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 999px; font-size: .88rem; font-weight: 600;
+    cursor: pointer; box-shadow: var(--shadow); font-family: inherit;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  [data-theme="dark"] .pill-btn { color: #60a5fa; }
+  .pill-btn.neutral { color: var(--text); }
   .icon-btn {
-    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); cursor: pointer; font-size: 1.1rem;
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); cursor: pointer; font-size: 1.05rem;
     display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow);
-    transition: transform .15s, background .15s;
   }
-  .icon-btn:hover { transform: scale(1.06); }
+  .hero-block {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding: 4px 2px;
+  }
+  .hero-block img { width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0; }
+  .cart-hero-badge {
+    width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.45rem;
+  }
+  .hero-block h1 { margin: 0; font-size: 1.4rem; line-height: 1.25; color: var(--text); }
+  .hero-block .sub { margin: 3px 0 0; font-size: .88rem; color: var(--muted); }
+  .hero-block .meta { margin: 3px 0 0; font-size: .78rem; color: var(--muted); }
 
   /* 通用卡片與標題 */
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-    padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
   }
-  .card-head-row {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px;
-  }
-  .qr-btn {
-    background: var(--bg); color: var(--text); border: 1px solid var(--border);
-    padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600;
-    cursor: pointer; font-family: inherit; transition: border-color .15s;
-  }
-  .qr-btn:hover { border-color: var(--brand); }
-  .sec-title { font-size: 1.1rem; font-weight: 700; margin: 22px 0 12px 4px; color: var(--text); }
+  .sec-title { font-size: 1.05rem; font-weight: 700; margin: 20px 0 10px 4px; color: var(--text); }
 
   /* 圓環圖總覽 */
-  .donut-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .donut-wrap { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
+  .donut-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .donut-wrap { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
   .donut-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   .donut-center {
     position: absolute; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; pointer-events: none;
   }
-  .donut-center strong { font-size: 1.6rem; line-height: 1.1; color: var(--text); }
-  .donut-center span { font-size: .8rem; color: var(--muted); }
-  .stat-list { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 10px; }
-  .stat-item { display: flex; align-items: center; justify-content: space-between; font-size: .98rem; }
+  .donut-center strong { font-size: 1.55rem; line-height: 1.1; color: var(--text); }
+  .donut-center span { font-size: .78rem; color: var(--muted); }
+  .stat-list { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 9px; }
+  .stat-item { display: flex; align-items: center; justify-content: space-between; font-size: .95rem; }
   .stat-label { display: flex; align-items: center; gap: 8px; color: var(--text); }
-  .dot-s { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .stat-num { font-weight: 700; font-size: 1.2rem; color: var(--text); }
+  .dot-s { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .stat-num { font-weight: 700; font-size: 1.18rem; color: var(--text); }
   .summary-lines {
-    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 6px; font-size: .9rem; color: var(--text);
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 5px; font-size: .88rem; color: var(--text);
   }
 
-  /* 第一層：各充電車網格卡片 */
+  /* 第一層：電腦版網格卡片 + 手機版 iOS 垂直清單 */
   .cart-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px;
   }
@@ -145,85 +147,122 @@
   .cart-status.stale { color: var(--muted); }
   .cart-sub { font-size: .78rem; color: var(--muted); margin-top: 3px; min-height: 1.1em; }
 
-  /* 第二層：單車操作列表與上下層實體格子（1-16 / 17-32） */
+  .cart-list-mobile { display: none; padding: 0; overflow: hidden; }
+  .cart-row {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border);
+    padding: 13px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer;
+    color: var(--text); font-family: inherit; text-align: left;
+  }
+  .cart-row:last-child { border-bottom: none; }
+  .cart-row:active { background: rgba(128, 128, 128, .1); }
+  .row-badge {
+    width: 30px; height: 30px; border-radius: 8px; color: #fff; font-weight: 700; font-size: .85rem;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .row-name { font-weight: 600; font-size: .98rem; flex: 1; }
+  .row-status { font-size: .88rem; font-weight: 600; }
+  .row-chev { color: var(--muted); font-size: 1.1rem; margin-left: 2px; }
+
+  @media (max-width: 680px) {
+    .cart-grid { display: none; }
+    .cart-list-mobile { display: block; }
+  }
+
+  .hint-note { font-size: .8rem; color: var(--muted); margin: 10px 4px 16px; line-height: 1.5; }
+
+  /* 操作列表（列印巡車單 / 複製清單） */
   .action-list { padding: 0; overflow: hidden; }
   .action-btn {
     width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border);
-    padding: 15px 20px; display: flex; align-items: center; gap: 14px; cursor: pointer;
-    text-align: left; color: var(--text); font-family: inherit; transition: background .15s;
+    padding: 14px 18px; display: flex; align-items: center; gap: 13px; cursor: pointer;
+    text-align: left; color: var(--text); font-family: inherit;
   }
   .action-btn:last-child { border-bottom: none; }
   .action-btn:hover { background: rgba(128, 128, 128, .08); }
   .action-icon {
-    width: 38px; height: 38px; border-radius: 10px; background: #2563eb; color: #fff;
-    display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
+    width: 36px; height: 36px; border-radius: 10px; background: #2563eb; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
   }
-  .action-text strong { display: block; font-size: .98rem; color: #2563eb; }
+  .action-text strong { display: block; font-size: .96rem; color: #2563eb; }
   [data-theme="dark"] .action-text strong { color: #60a5fa; }
-  .action-text small { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+  .action-text small { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
 
-  .tier-label { font-size: .85rem; color: var(--muted); margin: 14px 0 8px; font-weight: 600; }
+  /* 第二層：電池造型格子（電腦 16 欄 / 手機 8 欄） */
+  .tier-label { font-size: .84rem; color: var(--muted); margin: 14px 0 10px; font-weight: 600; }
   .tier-label:first-child { margin-top: 0; }
   .tier-grid {
-    display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 6px;
+    display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 8px 6px;
   }
-  @media (max-width: 760px) { .tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .p-slot {
-    border-radius: 10px; padding: 6px 2px; border: 1.5px solid var(--c, var(--ok));
-    background: var(--slot-bg, var(--slot-ok-bg)); color: var(--text);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    cursor: pointer; font-family: inherit; min-height: 52px; transition: transform .12s;
+    position: relative; margin-top: 4px; border-radius: 9px; padding: 6px 2px;
+    border: 1.5px solid var(--c, var(--ok)); background: var(--slot-bg, var(--slot-ok-bg));
+    color: var(--text); display: flex; flex-direction: column; align-items: center;
+    justify-content: center; cursor: pointer; font-family: inherit; min-height: 48px;
+    transition: transform .12s;
+  }
+  .p-slot::before {
+    content: ""; position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 4px; border-radius: 2px 2px 0 0; background: var(--c, var(--ok));
   }
   .p-slot:hover { transform: scale(1.05); }
-  .p-slot .n { font-size: .72rem; color: var(--muted); line-height: 1.1; }
-  .p-slot .v { font-size: .92rem; font-weight: 700; line-height: 1.2; margin-top: 2px; }
+  .p-slot .n { font-size: .7rem; color: var(--muted); line-height: 1.1; }
+  .p-slot .v { font-size: .88rem; font-weight: 700; line-height: 1.2; margin-top: 2px; }
   .p-slot.empty-slot {
-    border: 1.5px dashed var(--border); background: transparent; cursor: default; opacity: .6;
+    border: 1.5px dashed var(--border); background: transparent; cursor: default; opacity: .55;
   }
+  .p-slot.empty-slot::before { display: none; }
   .p-slot.empty-slot:hover { transform: none; }
   .p-slot.is-stale { border-style: dashed; }
+  .p-slot.is-stale::before { opacity: .7; }
+
+  @media (max-width: 760px) {
+    .tier-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 4px; }
+    .p-slot { padding: 5px 1px; min-height: 44px; border-radius: 8px; }
+    .p-slot::before { width: 11px; height: 3px; top: -4px; }
+    .p-slot .n { font-size: .64rem; }
+    .p-slot .v { font-size: .76rem; }
+  }
+
+  /* 單車頁：很久沒回報專區 */
+  .stale-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px;
+  }
+  @media (max-width: 680px) {
+    .stale-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .stale-chip {
+    background: var(--slot-stale-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 4px; text-align: center; cursor: pointer; font-family: inherit; color: var(--text);
+  }
+  .stale-chip strong { display: block; font-size: .95rem; }
+  .stale-chip small { display: block; font-size: .72rem; color: var(--muted); margin-top: 2px; }
 
   .legend-bar {
-    display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: .82rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: .8rem; color: var(--muted);
   }
   .legend-bar span { display: inline-flex; align-items: center; gap: 5px; }
   .legend-bar i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; border: 2px solid; }
 
-  .back-wrap { text-align: center; margin: 24px 0 12px; }
+  .back-wrap { text-align: center; margin: 22px 0 8px; }
   .back-btn {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
-    padding: 12px 26px; border-radius: 999px; font-size: .95rem; font-weight: 600;
+    padding: 11px 24px; border-radius: 999px; font-size: .92rem; font-weight: 600;
     cursor: pointer; box-shadow: var(--shadow); font-family: inherit;
   }
-  .back-btn:hover { border-color: var(--brand); }
 
-  /* 深色模式修正：待辦、彈窗與頁尾 */
+  /* 深色模式相容 */
   [data-theme="dark"] .todo, [data-theme="dark"] .empty { background: var(--card); border-color: var(--border); color: var(--text); }
   [data-theme="dark"] .todo .where, [data-theme="dark"] .detail { color: var(--text); }
   [data-theme="dark"] .detail { background: var(--card); border: 1px solid var(--border); }
   [data-theme="dark"] .detail .close { color: var(--text); }
   [data-theme="dark"] .detail .advice { background: rgba(245, 158, 11, .14); color: var(--text); }
   [data-theme="dark"] .site-footer { background: var(--card); border-top: 1px solid var(--border); color: var(--muted); }
-  .site-footer { margin-top: 32px; }
+  .site-footer { margin-top: 28px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero-header">
-    <a class="hero-brand" id="homeLink" href="./">
-      <img src="icon.svg" alt="" width="52" height="52">
-      <div>
-        <h1>校內 iPad 狀態檢視</h1>
-        <p class="sub"><span data-school="shortName">龍安國小</span><span data-school="team">資訊組</span>・每 30 分鐘自動更新</p>
-        <p class="meta" id="status"><span id="statusText">讀取中…</span></p>
-      </div>
-    </a>
-    <div class="hero-actions">
-      <button class="icon-btn" id="reload" type="button" title="重新讀取最新資料">↻</button>
-      <button class="icon-btn" id="themeToggle" type="button" title="切換深色／淺色模式" aria-label="切換深色或淺色模式">🌙</button>
-    </div>
-  </header>
-
+  <div id="appHeader"></div>
   <main id="appView"></main>
 </div>
 
@@ -235,11 +274,11 @@
 <footer class="site-footer">
   <div class="wrap footer-bottom">
     <p class="site-credit">
-      <span data-school="fullName">桃園市蘆竹區龍安國民小學</span>
+      <span data-school="fullName">桃園市龍潭區龍安國民小學</span>
       <span class="footer-dot" aria-hidden="true">・</span>
       改編自開源專案 ipad-battery-monitor
     </p>
-    <p class="version-tag">v1.4.5</p>
+    <p class="version-tag">v2.1.0</p>
   </div>
 </footer>
 
@@ -250,6 +289,6 @@
   <button type="button" class="btn-update" id="updateNow">立即更新</button>
   <button type="button" class="btn-later" id="updateLater" aria-label="稍後再說">稍後</button>
 </div>
-<script src="app.js?v=2.0.2"></script>
+<script src="app.js?v=2.1.0"></script>
 </body>
 </html>
