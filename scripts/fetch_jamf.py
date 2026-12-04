@@ -137,11 +137,13 @@ def iso(t):
 def classify(username: str, name: str):
     key = (username or name or "").upper()
     for prefix, label, kind in CARTS:
-        if re.search(rf"(^|[-_]){prefix}[-_]", key) or key.startswith(prefix + "-"):
+        m = re.search(rf"(?:^|[-_]){re.escape(prefix)}[-_]?(\d+)[A-Z]?\s*$", key)
+        if m:
+            return prefix, label, kind, int(m.group(1))
+        if re.search(rf"(^|[-_]){re.escape(prefix)}[-_]", key) or key.startswith(prefix + "-"):
             m = re.search(r"-(\d+)\s*$", key)
             return prefix, label, kind, (int(m.group(1)) if m else None)
     return "OTHER", OTHER, "other", None
-
 
 def is_night(t: dt.datetime):
     hm = t.astimezone(TPE).timetuple()[3:5]
