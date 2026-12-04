@@ -4,7 +4,7 @@ on:
   schedule:
     # 主要由 Google Apps Script 鬧鐘每 30 分鐘觸發；GitHub 內建排程常延遲好幾小時，只當備援（每 6 小時）
     # GitHub 整點最塞，故意錯開分鐘數（UTC 時間）
-    - cron: "23 */6 * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
