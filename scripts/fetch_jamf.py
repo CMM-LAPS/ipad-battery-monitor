@@ -140,6 +140,8 @@ def classify(username: str, name: str):
         m = re.search(rf"(?:^|[-_]){re.escape(prefix)}[-_]?(\d+)[A-Z]?\s*$", key)
         if m:
             return prefix, label, kind, int(m.group(1))
+        if prefix == "T" and re.search(r"(?:^|[-_])[A-Z]?T\s*$", key):
+            return prefix, label, kind, None
         if re.search(rf"(^|[-_]){re.escape(prefix)}[-_]", key) or key.startswith(prefix + "-"):
             m = re.search(r"-(\d+)\s*$", key)
             return prefix, label, kind, (int(m.group(1)) if m else None)
